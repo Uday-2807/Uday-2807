@@ -7,8 +7,11 @@
 <p align="center">
   <img src="https://img.shields.io/badge/React-Vite-61DAFB?logo=react&logoColor=black" />
   <img src="https://img.shields.io/badge/Node.js-backend-339933?logo=nodedotjs&logoColor=white" />
-  <img src="https://img.shields.io/badge/Python-scripts-3776AB?logo=python&logoColor=white" />
+  <img src="https://img.shields.io/badge/Python-backend-3776AB?logo=python&logoColor=white" />
+  <img src="https://img.shields.io/badge/FastAPI-backend-009688?logo=fastapi&logoColor=white" />
+  <img src="https://img.shields.io/badge/PostgreSQL-database-4169E1?logo=postgresql&logoColor=white" />
   <img src="https://img.shields.io/badge/Supabase-backend-3ECF8E?logo=supabase&logoColor=white" />
+  <img src="https://img.shields.io/badge/Docker-containers-2496ED?logo=docker&logoColor=white" />
   <img src="https://img.shields.io/badge/Linux-learning-FCC624?logo=linux&logoColor=black" />
   <img src="https://img.shields.io/badge/Cybersecurity-learning-red" />
 </p>
@@ -24,6 +27,9 @@
 ## 🚀 Projects
 
 <p align="center">
+  <a href="https://github.com/Uday-2807/FlowForge">
+    <img src="https://github-readme-stats.vercel.app/api/pin/?username=Uday-2807&repo=FlowForge&theme=radical" />
+  </a>
   <a href="https://github.com/Uday-2807/E-Waste">
     <img src="https://github-readme-stats.vercel.app/api/pin/?username=Uday-2807&repo=E-Waste&theme=radical" />
   </a>
@@ -31,6 +37,35 @@
     <img src="https://github-readme-stats.vercel.app/api/pin/?username=Uday-2807&repo=GRIDPOINT-Warehouse-Optimizer&theme=radical" />
   </a>
 </p>
+
+<details>
+<summary><b>⚙️ FlowForge: Workflow Automation Engine</b> (click to expand)</summary>
+
+<br>
+
+A workflow automation engine, like a small Zapier, built from scratch. You describe a workflow as a list of steps, and FlowForge runs it for you in the right order, with data passing between steps, automatic retries, and a full log of every attempt.
+
+**Highlights**
+- Dependency-aware execution: steps declare what they depend on, loops are rejected, and one failed step only skips the steps that depend on it
+- Three ways to start a workflow: a Run now button, a webhook with a secret token, or an interval schedule
+- Retries with exponential backoff, and a step-by-step run timeline in the UI
+- Separate API and worker processes, with PostgreSQL as the job queue
+- HTTP and email steps (email goes through an HTTP API, because many cloud hosts block SMTP)
+- 25 automated tests, and the whole stack starts with one `docker compose up`
+
+**Built with:** Python, FastAPI, PostgreSQL, React, Vite, Docker
+
+```mermaid
+flowchart LR
+    A[Webhook, schedule or Run now] --> B[API saves a pending run]
+    B --> C[Worker claims the run]
+    C --> D[Steps run in dependency order with retries]
+    D --> E[Every attempt is logged in PostgreSQL]
+```
+
+🔗 [View on GitHub](https://github.com/Uday-2807/FlowForge)
+
+</details>
 
 <details>
 <summary><b>🌱 EcoLoop: E-Waste Management Platform</b> (click to expand)</summary>
@@ -89,7 +124,9 @@ A warehouse optimization project with a web interface (landing page + main app),
 |------|-------|
 | **Languages** | JavaScript, Python |
 | **Frontend** | React, Vite, HTML |
-| **Backend** | Node.js, Supabase |
+| **Backend** | Node.js, FastAPI, Supabase |
+| **Database** | PostgreSQL, Supabase |
+| **DevOps & Testing** | Docker, Docker Compose, pytest |
 | **AI** | Gemini API |
 | **Dev Setup** | Windows + WSL (Kali Linux) |
 
